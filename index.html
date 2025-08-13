@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto PWA</title>
+
+    <!-- Manifesto do PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#333333">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Projeto PWA</div>
+        <button id="menu-toggle" class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <aside id="drawer-menu" class="drawer-menu">
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section id="inicio">
+            <h1>Bem-vindo!</h1>
+            <p>Este é um site responsivo com um drawer menu, agora como PWA.</p>
+            <div><img src="./icons/icon-192.png" alt=""></div>
+        </section>
+
+        
+
+    </main>
+
+    <div><img src="./icons/icon-192.png" alt=""></div>
+    
+    <!-- Script principal -->
+    <script src="script.js"></script>
+
+    <!-- Registro do Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./service-worker.js')
+                .then(reg => console.log('Service Worker registrado com sucesso:', reg))
+                .catch(err => console.error('Erro ao registrar o Service Worker:', err));
+        }
+    </script>
+</body>
+
+</html>
